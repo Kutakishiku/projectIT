@@ -1,0 +1,20 @@
+import random
+
+def generate_fantasy_nick():
+ 
+    prefixes = ["Ar", "Bel", "Dag", "El", "Fa", "Gar"] 
+    middles = ["an", "or", "in", "al", "en", "ir"]     
+    suffixes = ["thor", "ius", "lyn", "mir", "zak"]   
+    
+
+    part1 = random.choice(prefixes)
+    part2 = random.choice(middles)
+    part3 = random.choice(suffixes)
+    
+
+    nickname = part1 + part2 + part3
+    
+    return nickname
+
+
+print(generate_fantasy_nick()) 

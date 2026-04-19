@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой Сайт | Профессиональные решения</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo">NICKNAME<span>GEN</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#contact" class="btn-nav">Связаться</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Создаем никнеймы <br>вместе с вами</h1>
+            <p>Профессиональный подход к реализации ваших идей и развитию.</p>
+            <div class="hero-btns">
+                <a href="#services" class="btn primary">Начать работу</a>
+                <a href="#about" class="btn secondary">Подробнее</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="icon">🚀</div>
+                    <h3>Быстрый генератор</h3>
+                    <p>Создание никнеймов в момент с гарантией качества.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="generator" class="services" style="background: #f4f7f6;">
+    <div class="container" style="text-align: center;">
+        <h2 class="section-title">Создай свой уникальный ник</h2>
+        <div class="card" style="max-width: 500px; margin: 0 auto; padding: 50px;">
+            <div id="nickname-output" style="font-size: 2.5rem; font-weight: bold; color: #007bff; margin-bottom: 30px; letter-spacing: 2px;">
+                ???
+            </div>
+            <button onclick="generateFantasyNick()" class="btn primary">Сгенерировать магическое имя</button>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Все права защищены. Сделано с любовью.</p>
+        </div>
+    </footer>
+<script>
+function generateFantasyNick() {
+    // Наши списки слогов (как в Python)
+    const prefixes = ["Ar", "Bel", "Dag", "El", "Fa", "Gar", "Ith", "Ky", "Mor"];
+    const middles = ["an", "or", "in", "al", "en", "ir", "un", "at"];
+    const suffixes = ["thor", "ius", "lyn", "mir", "von", "zak", "ra", "don"];
+
+    // Функция выбора случайного элемента
+    const getRandom = (array) => array[Math.floor(Math.random() * array.length)];
+
+    // Собираем части (Способ №2)
+    const part1 = getRandom(prefixes);
+    const part2 = getRandom(middles);
+    const part3 = getRandom(suffixes);
+
+    const fullNick = part1 + part2 + part3;
+
+    // Выводим результат на экран с красивой анимацией появления
+    const display = document.getElementById('nickname-output');
+    display.style.opacity = 0;
+    
+    setTimeout(() => {
+        display.innerText = fullNick;
+        display.style.transition = "0.5s";
+        display.style.opacity = 1;
+    }, 100);
+}
+</script>
+</body>
+</html>
