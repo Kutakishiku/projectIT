@@ -1,20 +1,73 @@
 import random
+import time
+import os
 
-def generate_fantasy_nick():
- 
-    prefixes = ["Ar", "Bel", "Dag", "El", "Fa", "Gar"] 
-    middles = ["an", "or", "in", "al", "en", "ir"]     
-    suffixes = ["thor", "ius", "lyn", "mir", "zak"]   
+def clear_screen():
+    # Очистка консоли (работает на Windows и Linux)
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def generate_fantasy_name(race_type):
+    # База данных морфем
+    data = {
+        "1": {
+            "name": "Эльф",
+            "pre": ["Ae", "El", "Fa", "La", "Syl"],
+            "mid": ["ran", "dil", "va", "min", "eth"],
+            "suf": ["las", "thiel", "ria", "no", "val"],
+            "titles": ["Лесной Страж", "Звездочет", "Шепот Ветра"]
+        },
+        "2": {
+            "name": "Орк",
+            "pre": ["Grak", "Thrum", "Darg", "Mog", "Ur"],
+            "mid": ["ga", "za", "ro", "ka", "ur"],
+            "suf": ["bash", "gull", "thak", "mar", "zug"],
+            "titles": ["Крушитель Черепов", "Вождь Орды", "Безумный"]
+        },
+        "3": {
+            "name": "Маг",
+            "pre": ["Al", "Mor", "Xan", "Zar", "Tel"],
+            "mid": ["phi", "tri", "on", "ka", "is"],
+            "suf": ["dor", "ius", "mancer", "thos", "vane"],
+            "titles": ["Повелитель Хаоса", "Хранитель Библиотеки", "Мудрый"]
+        }
+    }
+
+    race = data.get(race_type)
+    if not race:
+        return None
+
+    # Сборка имени
+    base_name = random.choice(race["pre"]) + random.choice(race["mid"]) + random.choice(race["suf"])
+    title = random.choice(race["titles"])
     
+    return f"{base_name} ({race['name']}) — {title}"
 
-    part1 = random.choice(prefixes)
-    part2 = random.choice(middles)
-    part3 = random.choice(suffixes)
+def main():
+    clear_screen()
+    print("="*40)
+    print("      NICK GENERATOR V1      ")
+    print("="*40)
+    print("Выберите тип сущности:")
+    print("1. Эльф")
+    print("2. Орк")
+    print("3. Маг")
+    print("="*40)
     
-
-    nickname = part1 + part2 + part3
+    choice = input("\nВведите номер (1-3) >> ")
     
-    return nickname
+    print("\n[ЗАГРУЗКА] Анализ...")
+    time.sleep(1)
+    
+    result = generate_fantasy_name(choice)
+    
+    if result:
+        print("-" * 40)
+        print(f"РЕЗУЛЬТАТ: {result}")
+        print("-" * 40)
+    else:
+        print("[ОШИБКА] Неверное значение.")
+    
+    print("\nСеанс завершен.")
 
-
-print(generate_fantasy_nick()) 
+if __name__ == "__main__":
+    main()
